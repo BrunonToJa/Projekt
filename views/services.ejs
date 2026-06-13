@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Uslugi</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Dostepne uslugi</h1>
+
+        <a href="/">Strona glowna</a>
+        <a href="/reservations/new">Zarezerwuj wizyte</a>
+
+        <% if (services.length === 0) { %>
+            <p>Brak dostepnych uslug.</p>
+        <% } else { %>
+            <div class="cards">
+                <% services.forEach(service => { %>
+                    <div class="card">
+                        <h2><%= service.name %></h2>
+                        <p><%= service.description %></p>
+                        <p><strong>Cena:</strong> <%= service.price %> zl</p>
+                        <p><strong>Czas:</strong> <%= service.duration %> minut</p>
+                    </div>
+                <% }) %>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>

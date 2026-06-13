@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Rezerwacja wizyty</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Zarezerwuj wizyte</h1>
+
+        <a href="/">Strona glowna</a>
+        <a href="/services">Zobacz uslugi</a>
+
+        <% if (errors && errors.length > 0) { %>
+            <div class="error">
+                <p>Popraw bledy w formularzu:</p>
+                <ul>
+                    <% errors.forEach(error => { %>
+                        <li><%= error.msg %></li>
+                    <% }) %>
+                </ul>
+            </div>
+        <% } %>
+
+        <form action="/reservations" method="POST">
+            <label for="service_id">Wybierz usluge:</label>
+            <select name="service_id" id="service_id">
+                <option value="">-- wybierz --</option>
+
+                <% services.forEach(service => { %>
+                    <option value="<%= service.id %>"
+                        <%= formData.service_id == service.id ? 'selected' : '' %>>
+                        <%= service.name %> - <%= service.price %> zl
+                    </option>
+                <% }) %>
+            </select>
+
+            <label for="first_name">Imie:</label>
+            <input 
+                type="text" 
+                id="first_name" 
+                name="first_name" 
+                value="<%= formData.first_name || '' %>"
+            >
+
+            <label for="last_name">Nazwisko:</label>
+            <input 
+                type="text" 
+                id="last_name" 
+                name="last_name" 
+                value="<%= formData.last_name || '' %>"
+            >
+
+            <label for="email">Email:</label>
+            <input 
+                type="email" 
+                id="email" 
+                name="email" 
+                value="<%= formData.email || '' %>"
+            >
+
+            <label for="phone">Telefon:</label>
+            <input 
+                type="text" 
+                id="phone" 
+                name="phone" 
+                value="<%= formData.phone || '' %>"
+            >
+
+            <label for="reservation_date">Data wizyty:</label>
+            <input 
+                type="datetime-local" 
+                id="reservation_date" 
+                name="reservation_date" 
+                value="<%= formData.reservation_date || '' %>"
+            >
+
+            <button type="submit">Zapisz rezerwacje</button>
+        </form>
+    </div>
+</body>
+</html>

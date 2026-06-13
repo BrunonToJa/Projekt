@@ -1,0 +1,118 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 900px;
+    max-width: 90%;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+h1 {
+    color: #222;
+}
+
+a {
+    display: inline-block;
+    margin: 8px 8px 8px 0;
+    padding: 10px 14px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+    a:hover {
+        background: #1d4ed8;
+    }
+
+.menu {
+    margin-top: 20px;
+}
+
+.cards {
+    display: grid;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.card {
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 8px;
+    background: #fafafa;
+}
+
+button {
+    padding: 9px 13px;
+    border: none;
+    border-radius: 6px;
+    background: #dc2626;
+    color: white;
+    cursor: pointer;
+}
+
+    button:hover {
+        background: #b91c1c;
+    }
+
+input,
+select,
+textarea {
+    display: block;
+    width: 100%;
+    margin: 8px 0 15px;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.error {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th,
+td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background: #f1f5f9;
+}
+
+.inline-form {
+    display: inline-block;
+    margin-left: 5px;
+}
+
+form {
+    margin-top: 15px;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+select {
+    padding: 8px;
+}
+
+td form {
+    margin-top: 5px;
+}

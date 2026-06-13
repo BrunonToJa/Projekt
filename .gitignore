@@ -1,0 +1,7 @@
+﻿node_modules/
+database.sqlite
+.env
+npm-debug.log
+.vs/
+bin/
+obj/

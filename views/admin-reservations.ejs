@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Zarzadzanie rezerwacjami</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Zarzadzanie rezerwacjami</h1>
+
+        <a href="/admin">Panel administratora</a>
+        <a href="/">Strona glowna</a>
+
+        <% if (reservations.length === 0) { %>
+            <p>Brak rezerwacji w systemie.</p>
+        <% } else { %>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Usluga</th>
+                        <th>Klient</th>
+                        <th>Email</th>
+                        <th>Telefon</th>
+                        <th>Data wizyty</th>
+                        <th>Status</th>
+                        <th>Akcje</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% reservations.forEach(reservation => { %>
+                        <tr>
+                            <td><%= reservation.service_name %></td>
+                            <td><%= reservation.first_name %> <%= reservation.last_name %></td>
+                            <td><%= reservation.email %></td>
+                            <td><%= reservation.phone %></td>
+                            <td><%= reservation.reservation_date %></td>
+                            <td><%= reservation.status %></td>
+                            <td>
+                                <form 
+                                    action="/admin/reservations/<%= reservation.id %>/status?_method=PUT" 
+                                    method="POST"
+                                >
+                                    <select name="status">
+                                        <option value="oczekujaca" <%= reservation.status === 'oczekujaca' ? 'selected' : '' %>>oczekujaca</option>
+                                        <option value="potwierdzona" <%= reservation.status === 'potwierdzona' ? 'selected' : '' %>>potwierdzona</option>
+                                        <option value="anulowana" <%= reservation.status === 'anulowana' ? 'selected' : '' %>>anulowana</option>
+                                        <option value="zakonczona" <%= reservation.status === 'zakonczona' ? 'selected' : '' %>>zakonczona</option>
+                                    </select>
+
+                                    <button type="submit">Zmien status</button>
+                                </form>
+
+                                <form 
+                                    action="/admin/reservations/<%= reservation.id %>?_method=DELETE" 
+                                    method="POST"
+                                    onsubmit="return confirm('Czy na pewno chcesz usunac rezerwacje?');"
+                                >
+                                    <button type="submit">Usun</button>
+                                </form>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        <% } %>
+    </div>
+</body>
+</html>
